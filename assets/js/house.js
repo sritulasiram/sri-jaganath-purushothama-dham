@@ -878,7 +878,7 @@ const roomLights=[];
 })();
 
 /* Room labels */
-const labels=new THREE.Group(); scene.add(labels);
+const labels=new THREE.Group(); labels.visible=false; scene.add(labels);   /* hidden until the Labels button is pressed */
 function label(text,sub,x,z){
   const c=document.createElement('canvas'); c.width=512; c.height=192;
   const g=c.getContext('2d');
@@ -912,20 +912,30 @@ resetView();
 const roofBtn=document.getElementById('roofBtn'), labelBtn=document.getElementById('labelBtn');
 roofBtn.onclick=()=>{roof.visible=!roof.visible;roofBtn.setAttribute('aria-pressed',roof.visible);};
 labelBtn.onclick=()=>{labels.visible=!labels.visible;labelBtn.setAttribute('aria-pressed',labels.visible);};
-document.getElementById('topBtn').onclick=()=>{if(walk)setWalk(false);roof.visible=false;roofBtn.setAttribute('aria-pressed','false');topView();};
-document.getElementById('resetBtn').onclick=()=>{if(walk){setWalk(false);return;}anim=null;resetView();};
+const topBtn=document.getElementById('topBtn');
+function setPlan(on){topBtn.setAttribute('aria-pressed',on);}
+topBtn.onclick=()=>{if(walk)setWalk(false);anim=null;roof.visible=false;roofBtn.setAttribute('aria-pressed','false');topView();setPlan(true);setRoom(null);};
+controls.addEventListener('start',()=>{setPlan(false);setRoom(null);});
+document.getElementById('resetBtn').onclick=()=>{if(walk){setWalk(false);return;}anim=null;setPlan(false);setRoom(null);resetView();};
 
 /* Fly to a room: roof off, camera eases to a close angled view of that room */
 const rooms={living:[12.5,6,1],prayer:[9.5,16,0.9],guest:[5,26,0.9],dining:[17.5,29,1],kitchen:[5,44,0.85],bath:[12.5,45.5,0.6],bed2:[20,44,0.85],porch:[12.5,-8,1.2],dressing:[30.5,35,0.55],store:[30.5,41,0.55],annexbath:[30.5,47,0.55],balcony:[-3,10,1.1]};
 let anim=null;
-const roomSel=document.getElementById('roomSel');
-roomSel.onchange=()=>{
+const roomBtns=[...document.querySelectorAll('[data-room]')];
+const roomsCur=document.querySelector('#roomsHead .cur');
+function setRoom(key){
+  roomBtns.forEach(b=>{const on=b.dataset.room===key; b.classList.toggle('on',on); if(on)b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current');});
+  const b=roomBtns.find(x=>x.dataset.room===key); roomsCur.textContent=b?b.textContent.trim():'';
+}
+function goRoom(key){
   if(walk)setWalk(false);
-  const r=rooms[roomSel.value]; if(!r)return;
+  const r=rooms[key]; if(!r)return;
+  setPlan(false); setRoom(key);
   roof.visible=false; roofBtn.setAttribute('aria-pressed','false');
   const t=new THREE.Vector3(25-r[0],FL+2,r[1]), k=r[2];
   anim={t0:performance.now(),fromP:camera.position.clone(),fromT:controls.target.clone(),toT:t,toP:t.clone().add(new THREE.Vector3(-5*k,15*k,-9*k))};
-};
+}
+roomBtns.forEach(b=>b.addEventListener('click',()=>{goRoom(b.dataset.room); document.body.dataset.sheet='';}));
 function stepAnim(){
   if(!anim)return;
   let u=Math.min(1,(performance.now()-anim.t0)/900); u=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
@@ -936,19 +946,19 @@ function stepAnim(){
 function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 window.addEventListener('resize',resize); resize();
 const gateBtn=document.getElementById('gateBtn');
-gateBtn.onclick=()=>{const open=gateTarget===GATE_CLOSED; gateTarget=open?GATE_OPEN:GATE_CLOSED; gateBtn.textContent=open?'Close gate':'Open gate'; gateBtn.setAttribute('aria-pressed',open);};
+gateBtn.onclick=()=>{const open=gateTarget===GATE_CLOSED; gateTarget=open?GATE_OPEN:GATE_CLOSED; gateBtn.setAttribute('aria-pressed',open);};
 /* Walk mode: first-person view at eye height. Walls and furniture block you; steps and floors lift you. */
 const pad=document.createElement('div'); pad.className='pad'; pad.setAttribute('aria-label','Walk controls');
 pad.innerHTML='<button class="fw" data-k="f" aria-label="Walk forward">▲</button><button class="lt" data-k="l" aria-label="Turn left">◀</button><button class="bk" data-k="b" aria-label="Walk back">▼</button><button class="rt" data-k="r" aria-label="Turn right">▶</button>';
 document.body.appendChild(pad);
-const walkBtn=document.getElementById('walkBtn'), infoP=document.querySelector('.info p'), infoText=infoP.textContent;
+const walkBtn=document.getElementById('walkBtn'), infoP=document.querySelector('.info .hint-text'), infoText=infoP.textContent;
 const ray=new THREE.Raycaster(); ray.camera=camera;
 const keys={}, padK={};
-let walk=false, yaw=Math.PI, pitch=0, feet=0.12, labelsWere=true;
+let walk=false, yaw=Math.PI, pitch=0, feet=0.12, labelsWere=false;
 const P=new THREE.Vector3();
 function solids(){return scene.children.filter(o=>o!==labels&&o.type!=='DirectionalLight'&&o.type!=='HemisphereLight');}
 function setWalk(on){
-  walk=on; anim=null; walkBtn.setAttribute('aria-pressed',on); walkBtn.textContent=on?'Exit walk':'Walk inside';
+  walk=on; anim=null; walkBtn.setAttribute('aria-pressed',on); walkBtn.querySelector('.lbl').textContent=on?'Exit walk':'Walk inside'; walkBtn.title=on?'Exit walk (Esc)':'Walk inside (E)'; document.body.classList.toggle('walking',on); document.body.dataset.sheet=''; setPlan(false); setRoom(null);
   pad.classList.toggle('on',on); controls.enabled=!on;
   if(on){
     labelsWere=labels.visible; labels.visible=false; labelBtn.setAttribute('aria-pressed','false');
@@ -1001,7 +1011,7 @@ function stepWalk(){
 /* Open or close every hinged door, with a short swing */
 let doorsClosed=false;
 const doorsBtn=document.getElementById('doorsBtn');
-doorsBtn.onclick=()=>{doorsClosed=!doorsClosed; doorsBtn.textContent=doorsClosed?'Open doors':'Close doors'; doorsBtn.setAttribute('aria-pressed',doorsClosed);};
+doorsBtn.onclick=()=>{doorsClosed=!doorsClosed; doorsBtn.setAttribute('aria-pressed',!doorsClosed);};
 let windowsOpen=false;
 /* Day / night: at night the sun and sky dim and the room lights come up */
 let night=false;
@@ -1010,11 +1020,11 @@ function applyLight(){
   hemi.intensity=night?0.12:0.65; sun.intensity=night?0.06:0.85; sun.color.set(night?0x8fa6d6:0xfff3df);
   scene.background.set(night?0x0b1020:(dark?0x1b2226:0xdfe6ea));
   roomLights.forEach(l=>l.intensity=night?1.1:0.25);
-  nightBtn.textContent=night?'Day':'Night'; nightBtn.setAttribute('aria-pressed',night);
+  nightBtn.setAttribute('aria-pressed',night);
 }
 nightBtn.onclick=()=>{night=!night; applyLight();};
 const winBtn=document.getElementById('winBtn');
-winBtn.onclick=()=>{windowsOpen=!windowsOpen; winBtn.textContent=windowsOpen?'Close windows':'Open windows'; winBtn.setAttribute('aria-pressed',windowsOpen);};
+winBtn.onclick=()=>{windowsOpen=!windowsOpen; winBtn.setAttribute('aria-pressed',windowsOpen);};
 function stepMovers(){
   movers.forEach(o=>{
     const open=o.kind==='window'?windowsOpen:!doorsClosed;
@@ -1031,5 +1041,11 @@ function stepDoors(){
     if(Math.abs(diff)>0.002)o.p.rotation.y+=diff*0.12;
   });
 }
+/* Keyboard shortcuts (outside walk mode; WASD is for walking) */
+addEventListener('keydown',e=>{
+  if(walk||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+  const fn={r:roofBtn,l:labelBtn,t:topBtn,n:nightBtn,e:walkBtn}[e.key.toLowerCase()];
+  if(fn&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)){e.preventDefault();fn.click();}
+});
 (function loop(){requestAnimationFrame(loop);stepAnim();stepGate();stepDoors();if(walk)stepWalk();else{last=performance.now();controls.update();}renderer.render(scene,camera);})();
 })();

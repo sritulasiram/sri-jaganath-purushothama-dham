@@ -7,12 +7,13 @@ An interactive 3D model of a 25′ × 50′ single-storey house on Lot PT117012.
 ## Features
 
 - Orbit, zoom and pan around the house (mouse, trackpad or touch)
-- Show or hide the roof and room labels
-- Top (plan) view
-- Open and close the gate, doors and windows, with animation
-- Day / night lighting with room lights
-- Walk inside in first person (WASD / arrow keys, or the on-screen pad on touch devices; Esc to exit)
-- Jump straight to any room: Living, Prayer, Guest, Dining, Kitchen, Pantry, Bedroom 2, Dressing, Store, Bath, Balcony, Porch
+- **Rooms** panel: jump to the Porch, Living, Prayer, Guest room, Dining, Kitchen, Pantry, Bedroom 2 or Balcony, or the Annex rooms (Dressing, Store, Bath)
+- **View** toggles: roof, room labels (hidden by default) and a top-down plan view
+- **Openings** toggles: gate, doors and windows, with animation
+- Day / night lighting with room lights, and a reset-view button
+- **Walk inside** in first person (WASD / arrow keys, or the on-screen pad on touch devices; Esc to exit)
+- Keyboard shortcuts: `R` roof, `L` labels, `T` plan view, `N` night, `E` walk, `Esc` exit
+- Responsive: panels on desktop, a bottom tab bar with sheets on phones
 - Light and dark colour schemes that follow your system setting
 
 ## Project structure
@@ -23,8 +24,10 @@ An interactive 3D model of a 25′ × 50′ single-storey house on Lot PT117012.
 ├── 404.html                 # Not-found page for GitHub Pages
 ├── favicon.svg
 ├── assets/
-│   ├── css/style.css        # Layout and theme tokens (light/dark)
-│   └── js/house.js          # three.js scene: geometry, lighting, controls, walk mode
+│   ├── css/style.css        # Layout, controls and theme tokens (light/dark)
+│   └── js/
+│       ├── house.js         # three.js scene: geometry, lighting, camera, walk mode
+│       └── ui.js            # Panels, sheets and help (no 3D logic)
 ├── .github/workflows/
 │   └── deploy.yml           # Deploys to GitHub Pages on every push to main
 ├── .nojekyll                # Serve files as-is (skip Jekyll processing)
