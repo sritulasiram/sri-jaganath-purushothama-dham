@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sri Jaganath Purushothama Dham – 3D House Model</title>
+<meta name="description" content="Interactive 3D model of Sri Jaganath Purushothama Dham, a 25′ × 50′ single-storey house on Lot PT117012. Orbit, explore rooms, toggle day/night and walk inside.">
+<meta name="theme-color" content="#f0be5e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sri Jaganath Purushothama Dham – 3D House Model">
+<meta property="og:description" content="Interactive 3D architectural model of a 25′ × 50′ single-storey house. Explore it in your browser.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<noscript><p style="padding:24px">This 3D model needs JavaScript and WebGL enabled.</p></noscript>
+<div id="scene"></div>
+<div class="info">
+  <h1>Single-storey house, Lot PT117012</h1>
+  <p>25′ × 50′ house. Drag to orbit, scroll or pinch to zoom, right-drag to pan.</p>
+</div>
+<div class="bar">
+  <button id="roofBtn" aria-pressed="true">Roof</button>
+  <button id="labelBtn" aria-pressed="true">Room names</button>
+  <button id="topBtn">Top view</button>
+  <button id="gateBtn" aria-pressed="false">Open gate</button>
+  <button id="doorsBtn" aria-pressed="false">Close doors</button>
+  <button id="winBtn" aria-pressed="false">Open windows</button>
+  <button id="nightBtn" aria-pressed="false">Night</button>
+  <button id="walkBtn" aria-pressed="false">Walk inside</button>
+  <button id="resetBtn">Reset view</button>
+  <select id="roomSel" aria-label="Go to room">
+    <option value="">Go to room</option>
+    <option value="living">Living</option>
+    <option value="prayer">Prayer</option>
+    <option value="guest">Guest room</option>
+    <option value="dining">Dining</option>
+    <option value="kitchen">Kitchen</option>
+    <option value="bath">Pantry</option>
+    <option value="bed2">Bedroom 2</option>
+    <option value="dressing">Dressing (annex)</option>
+    <option value="store">Store (annex)</option>
+    <option value="annexbath">Bath (annex)</option>
+    <option value="balcony">Balcony</option>
+    <option value="porch">Porch</option>
+  </select>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="assets/js/house.js"></script>
+</body>
+</html>
