@@ -2,7 +2,7 @@
 
 An interactive 3D model of a 25′ × 50′ single-storey house on Lot PT117012. It runs in the browser with [three.js](https://threejs.org/) and is hosted on GitHub Pages.
 
-**Live site:** `https://<your-username>.github.io/<repo-name>/`
+**Live site:** https://sritulasiram.github.io/sri-jaganath-purushothama-dham/
 
 ## Features
 
@@ -54,7 +54,7 @@ Then open <http://localhost:8000>.
    git add .
    git commit -m "Initial commit: 3D house model site"
    git branch -M main
-   git remote add origin https://github.com/<your-username>/<repo-name>.git
+   git remote add origin https://github.com/sritulasiram/sri-jaganath-purushothama-dham.git
    git push -u origin main
    ```
 
