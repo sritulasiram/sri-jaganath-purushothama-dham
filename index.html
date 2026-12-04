@@ -3,20 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sri Jaganath Purushothama Dham – 3D House Model</title>
-<meta name="description" content="Interactive 3D model of Sri Jaganath Purushothama Dham, a 25′ × 50′ single-storey house on Lot PT117012. Orbit, explore rooms, toggle day/night and walk inside.">
-<meta name="theme-color" content="#f0be5e">
+<title>Sri Jaganath Purushothama Dham</title>
+<meta name="description" content="A 25′ × 50′ single-storey house you can orbit, open up, light at night and walk through, running entirely in the browser.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sri Jaganath Purushothama Dham – 3D House Model">
-<meta property="og:description" content="Interactive 3D architectural model of a 25′ × 50′ single-storey house. Explore it in your browser.">
+<meta property="og:title" content="Sri Jaganath Purushothama Dham – Interactive 3D House Model">
+<meta property="og:description" content="A 25′ × 50′ single-storey house you can orbit, open up, light at night and walk through, in your browser.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://sritulasiram.github.io/sri-jaganath-purushothama-dham/">
+<meta property="og:url" content="https://sritulasiram.github.io/sri-jaganath-purushothama-dham/">
+<meta property="og:image" content="https://sritulasiram.github.io/sri-jaganath-purushothama-dham/assets/og.png">
+<meta property="og:image:alt" content="3D model of a single-storey house with a red-tiled roof and ochre walls">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<noscript><p style="padding:24px">This 3D model needs JavaScript and WebGL enabled.</p></noscript>
+<noscript><p class="ns">This 3D model needs JavaScript and WebGL enabled.</p></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
 <symbol id="i-roof" viewBox="0 0 24 24"><path d="M2 12.5 12 4l10 8.5M5 11v9h14v-9"/></symbol>
@@ -30,74 +35,129 @@
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
 <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.01"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10H3zM9 21v-6h6v6"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.5"/><circle cx="12" cy="12" r="2.2"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-unfull" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.01"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="18.5" cy="12" r=".8"/></symbol>
+<symbol id="i-shot" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="i-all" viewBox="0 0 24 24"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></symbol>
 </defs>
 </svg>
-<div id="scene"></div>
 
-<div class="left">
-  <header class="card info" id="info">
-    <div class="info-top">
-      <div>
-        <h1>Sri Jaganath Purushothama Dham</h1>
-        <p class="sub">25′ × 50′ house · Lot PT117012</p>
+<main id="main">
+<section class="model" id="model" aria-label="The live 3D model">
+  <div class="wrap-wide">
+    <div class="viewer-wrap">
+      <div class="viewer" id="viewer">
+        <div id="scene" role="img" aria-label="Interactive 3D model of the house. Use the controls to explore rooms, or press E to walk inside."></div>
+        <div class="loading" id="loading" aria-live="polite">Loading model…</div>
+        <div class="fatal" id="fatal" role="alert"><div><h2>3D view unavailable</h2><p>This model needs WebGL. Try a current version of Chrome, Edge, Firefox or Safari, and make sure hardware acceleration is on.</p></div></div>
+        <p class="walk-hint" id="walkHint" aria-live="polite"></p>
+
+        <a class="brand" href="./" aria-label="Sri Jaganath Purushothama Dham"><img src="favicon.svg" alt="" width="32" height="32"><span>Sri Jaganath Purushothama Dham</span></a>
+
+        <div class="topright">
+          <button id="resetBtn" class="icon-btn lg" aria-label="Reset view" title="Reset view"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg></button>
+          <button id="fsBtn" class="icon-btn lg" aria-pressed="false" aria-label="Full screen" title="Full screen (F)"><svg class="i i-enter" aria-hidden="true"><use href="#i-full"/></svg><svg class="i i-exit" aria-hidden="true"><use href="#i-unfull"/></svg></button>
+          <button id="moreBtn" class="icon-btn lg" aria-expanded="false" aria-controls="morePop" aria-label="More" title="More"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg></button>
+        </div>
+
+        <div class="card pop menu" id="morePop" role="menu" aria-label="More" hidden>
+          <button id="shotBtn" role="menuitem"><svg class="i" aria-hidden="true"><use href="#i-shot"/></svg><span>Save screenshot</span></button>
+          <button id="shareBtn" role="menuitem"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span>Copy link to this view</span></button>
+          <button id="helpBtn" role="menuitem" aria-expanded="false" aria-controls="helpPop"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><span>Keyboard shortcuts</span></button>
+        </div>
+        <div class="card pop" id="helpPop" role="dialog" aria-label="Controls help" hidden>
+          <h2>Explore the model</h2>
+          <ul class="help-list">
+            <li><span>Orbit</span><span>Drag</span></li>
+            <li><span>Zoom</span><span>Scroll or pinch</span></li>
+            <li><span>Pan</span><span>Right-drag or two fingers</span></li>
+          </ul>
+          <h2>Shortcuts</h2>
+          <ul class="help-list">
+            <li><span>Roof</span><span><kbd>R</kbd></span></li>
+            <li><span>Labels</span><span><kbd>L</kbd></span></li>
+            <li><span>Plan view</span><span><kbd>T</kbd></span></li>
+            <li><span>Night</span><span><kbd>N</kbd></span></li>
+            <li><span>Open or close all</span><span><kbd>O</kbd></span></li>
+            <li><span>Front · Side · Aerial</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span></li>
+            <li><span>Full screen</span><span><kbd>F</kbd></span></li>
+            <li><span>Walk inside</span><span><kbd>E</kbd></span></li>
+            <li><span>Leave walk or close</span><span><kbd>Esc</kbd></span></li>
+          </ul>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+        <div class="dock" id="dock">
+          <div class="tabs">
+            <button class="tab" data-sheet-tab="rooms" aria-expanded="false" aria-controls="rooms"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>Rooms</span></button>
+            <button class="tab" data-sheet-tab="view" aria-expanded="false" aria-controls="g-view"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><span>View</span></button>
+            <button class="tab" data-sheet-tab="open" aria-expanded="false" aria-controls="g-open"><svg class="i" aria-hidden="true"><use href="#i-door"/></svg><span>Openings</span></button>
+            <button class="tab" data-sheet-tab="light" aria-expanded="false" aria-controls="g-light"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg><span>Light</span></button>
+          </div>
+
+          <nav class="panel rooms" id="rooms" aria-label="Rooms">
+            <button class="rooms-head" id="roomsHead" tabindex="-1" aria-hidden="true"><span class="cur"></span></button>
+            <h2>Rooms</h2>
+            <div class="rooms-list" id="roomsList">
+              <p class="rl-h">House</p>
+              <button class="room" data-room="porch">Porch</button><button class="room" data-room="living">Living</button><button class="room" data-room="prayer">Prayer</button><button class="room" data-room="guest">Bedroom 1</button><button class="room" data-room="dining">Dining</button><button class="room" data-room="kitchen">Kitchen</button><button class="room" data-room="bath">Pantry</button><button class="room" data-room="bed2">Bedroom 2</button><button class="room" data-room="balcony">Balcony</button>
+              <p class="rl-h">Annex</p>
+              <button class="room" data-room="dressing">Dressing</button><button class="room" data-room="store">Store</button><button class="room" data-room="annexbath">Bath</button>
+            </div>
+          </nav>
+
+          <section class="panel group" id="g-view" aria-labelledby="gv-h">
+            <h2 id="gv-h">View</h2>
+            <div class="row"><span class="lab">Camera</span>
+              <div class="seg" role="group" aria-label="Camera views"><button data-cam="front">Front</button><button data-cam="side">Side</button><button data-cam="aerial">Aerial</button><button id="topBtn" aria-pressed="false" title="Plan view (T)">Plan</button></div></div>
+            <div class="row"><span class="lab">Show</span>
+              <div class="chips">
+                <button id="roofBtn" class="chip" aria-pressed="true" title="Roof (R)"><svg class="i" aria-hidden="true"><use href="#i-roof"/></svg><span>Roof</span></button>
+                <button id="labelBtn" class="chip" aria-pressed="false" title="Room labels (L)"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg><span>Labels</span></button>
+              </div></div>
+          </section>
+
+          <section class="panel group" id="g-open" aria-labelledby="go-h">
+            <h2 id="go-h">Openings</h2>
+            <div class="chips">
+              <button id="gateBtn" class="chip" aria-pressed="false" title="Open or close the gate"><svg class="i" aria-hidden="true"><use href="#i-gate"/></svg><span>Gate</span></button>
+              <button id="doorsBtn" class="chip" aria-pressed="true" title="Open or close the doors"><svg class="i" aria-hidden="true"><use href="#i-door"/></svg><span>Doors</span></button>
+              <button id="winBtn" class="chip" aria-pressed="false" title="Open or close the windows"><svg class="i" aria-hidden="true"><use href="#i-window"/></svg><span>Windows</span></button>
+            </div>
+            <button id="allBtn" class="wide" aria-pressed="false" title="Open or close everything (O)"><svg class="i" aria-hidden="true"><use href="#i-all"/></svg><span>Open all</span></button>
+          </section>
+
+          <section class="panel group" id="g-light" aria-labelledby="gl-h">
+            <h2 id="gl-h">Light</h2>
+            <div class="tod">
+              <button id="dayBtn" class="tod-end" aria-label="Day" title="Day"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
+              <input type="range" min="0" max="100" value="0" data-tod aria-label="Time of day: day to night">
+              <button id="nightBtn" class="tod-end" aria-pressed="false" aria-label="Night" title="Night (N)"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button>
+            </div>
+          </section>
+
+          <button id="walkBtn" class="walk" aria-pressed="false" title="Walk inside (E)"><svg class="i" aria-hidden="true"><use href="#i-walk"/></svg><span class="lbl">Walk inside</span></button>
+        </div>
       </div>
-      <button class="icon-btn" id="helpBtn" aria-expanded="false" aria-controls="hint" aria-label="Help and shortcuts" title="Help and shortcuts"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button>
     </div>
-    <div class="hint" id="hint">
-      <p class="hint-text" aria-live="polite">Drag to orbit, scroll or pinch to zoom, right-drag to pan.</p>
-      <p class="keys"><kbd>R</kbd> roof · <kbd>L</kbd> labels · <kbd>T</kbd> plan · <kbd>N</kbd> night · <kbd>E</kbd> walk · <kbd>Esc</kbd> exit</p>
-    </div>
-  </header>
+      </div>
+</section>
+</main>
 
-  <nav class="card rooms" id="rooms" aria-label="Rooms">
-    <button class="rooms-head" id="roomsHead" aria-expanded="false" aria-controls="roomsList">
-      <svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span class="rh-t">Rooms</span><span class="cur"></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
-    </button>
-    <div class="rooms-list" id="roomsList">
-      <p class="rl-h">House</p>
-      <button class="room" data-room="porch">Porch</button><button class="room" data-room="living">Living</button><button class="room" data-room="prayer">Prayer</button><button class="room" data-room="guest">Guest room</button><button class="room" data-room="dining">Dining</button><button class="room" data-room="kitchen">Kitchen</button><button class="room" data-room="bath">Pantry</button><button class="room" data-room="bed2">Bedroom 2</button><button class="room" data-room="balcony">Balcony</button>
-      <p class="rl-h">Annex</p>
-      <button class="room" data-room="dressing">Dressing</button><button class="room" data-room="store">Store</button><button class="room" data-room="annexbath">Bath</button>
-    </div>
-  </nav>
-</div>
-
-<div class="topright">
-  <button id="nightBtn" class="icon-btn lg" aria-pressed="false" aria-label="Night mode" title="Night mode (N)"><svg class="i i-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i i-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
-  <button id="resetBtn" class="icon-btn lg" aria-label="Reset view" title="Reset view"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg></button>
-</div>
-
-<div class="dock" id="dock">
-  <div class="tabs">
-    <button class="tab" data-sheet-tab="rooms" aria-expanded="false" aria-controls="rooms"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>Rooms</span></button>
-    <button class="tab" data-sheet-tab="view" aria-expanded="false" aria-controls="g-view"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><span>View</span></button>
-    <button class="tab" data-sheet-tab="open" aria-expanded="false" aria-controls="g-open"><svg class="i" aria-hidden="true"><use href="#i-door"/></svg><span>Openings</span></button>
-  </div>
-  <section class="group" id="g-view" aria-labelledby="gv-h">
-    <h2 id="gv-h">View</h2>
-    <div class="chips">
-      <button id="roofBtn" class="chip" aria-pressed="true" title="Roof (R)"><svg class="i" aria-hidden="true"><use href="#i-roof"/></svg><span>Roof</span></button>
-      <button id="labelBtn" class="chip" aria-pressed="false" title="Room labels (L)"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg><span>Labels</span></button>
-      <button id="topBtn" class="chip" aria-pressed="false" title="Plan view (T)"><svg class="i" aria-hidden="true"><use href="#i-plan"/></svg><span>Plan view</span></button>
-    </div>
-  </section>
-  <section class="group" id="g-open" aria-labelledby="go-h">
-    <h2 id="go-h">Openings</h2>
-    <div class="chips">
-      <button id="gateBtn" class="chip" aria-pressed="false" title="Open or close the gate"><svg class="i" aria-hidden="true"><use href="#i-gate"/></svg><span>Gate</span></button>
-      <button id="doorsBtn" class="chip" aria-pressed="true" title="Open or close the doors"><svg class="i" aria-hidden="true"><use href="#i-door"/></svg><span>Doors</span></button>
-      <button id="winBtn" class="chip" aria-pressed="false" title="Open or close the windows"><svg class="i" aria-hidden="true"><use href="#i-window"/></svg><span>Windows</span></button>
-    </div>
-  </section>
-  <button id="walkBtn" class="walk" aria-pressed="false" title="Walk inside (E)"><svg class="i" aria-hidden="true"><use href="#i-walk"/></svg><span class="lbl">Walk inside</span></button>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="assets/js/house.js"></script>
-<script src="assets/js/ui.js"></script>
+<script src="assets/js/ui.js" defer></script>
+<script src="assets/vendor/three.min.js" defer></script>
+<script src="assets/vendor/OrbitControls.js" defer></script>
+<script src="assets/js/house.js" defer></script>
 </body>
 </html>

@@ -1,19 +1,26 @@
 # Sri Jaganath Purushothama Dham — 3D House Model
 
-An interactive 3D model of a 25′ × 50′ single-storey house on Lot PT117012. It runs in the browser with [three.js](https://threejs.org/) and is hosted on GitHub Pages.
+An interactive 3D model of a 25′ × 50′ single-storey house on a private plot. It runs in the browser with [three.js](https://threejs.org/) and is hosted on GitHub Pages.
 
 **Live site:** https://sritulasiram.github.io/sri-jaganath-purushothama-dham/
+
+## The page
+
+A scrolling, Apple-style page that matches the portfolio design: a hero, the live 3D model in a rounded card, short chapters whose buttons drive the model, a room grid, one dark band and a tech list. It follows the visitor's light or dark setting. Add `?embed` to the URL to get just the model filling the frame, for use in an iframe.
+
+The model starts inactive so the page scrolls normally over it. Click or tap it to orbit, pan and zoom, and press `Esc` or click outside to release it. Walk mode goes full screen.
 
 ## Features
 
 - Orbit, zoom and pan around the house (mouse, trackpad or touch)
-- **Rooms** panel: jump to the Porch, Living, Prayer, Guest room, Dining, Kitchen, Pantry, Bedroom 2 or Balcony, or the Annex rooms (Dressing, Store, Bath)
+- **Rooms** panel: jump to the Porch, Living, Prayer, Bedroom 1, Dining, Kitchen, Pantry, Bedroom 2 or Balcony, or the Annex rooms (Dressing, Store, Bath)
 - **View** toggles: roof, room labels (hidden by default) and a top-down plan view
 - **Openings** toggles: gate, doors and windows, with animation
 - Day / night lighting with room lights, and a reset-view button
 - **Walk inside** in first person (WASD / arrow keys, or the on-screen pad on touch devices; Esc to exit)
-- Keyboard shortcuts: `R` roof, `L` labels, `T` plan view, `N` night, `E` walk, `Esc` exit
+- Keyboard shortcuts: `R` roof, `L` labels, `T` plan view, `N` night, `E` walk (press again, or `Esc`, to exit)
 - Responsive: panels on desktop, a bottom tab bar with sheets on phones
+- Keyboard shortcuts apply once the model has been clicked, so they never clash with page scrolling
 - Light and dark colour schemes that follow your system setting
 
 ## Project structure
@@ -28,13 +35,17 @@ An interactive 3D model of a 25′ × 50′ single-storey house on Lot PT117012.
 │   └── js/
 │       ├── house.js         # three.js scene: geometry, lighting, camera, walk mode
 │       └── ui.js            # Panels, sheets and help (no 3D logic)
+│   ├── vendor/              # three.js r128 + OrbitControls (self-hosted)
+│   ├── fonts/               # Inter variable woff2 (latin)
+│   └── og.png               # Link-preview image
+├── scripts/check.sh         # Static checks run in CI (syntax, no external refs, files exist)
 ├── .github/workflows/
-│   └── deploy.yml           # Deploys to GitHub Pages on every push to main
+│   └── deploy.yml           # Runs checks on PRs and pushes; deploys to GitHub Pages from main
 ├── .nojekyll                # Serve files as-is (skip Jekyll processing)
 └── .gitignore
 ```
 
-There's no build step. three.js r128 and OrbitControls load from the jsDelivr CDN.
+There's no build step and no third-party requests: three.js r128, OrbitControls and the Inter font are vendored in `assets/vendor/` and `assets/fonts/`, and a Content-Security-Policy restricts the page to its own files. The scene renders on demand, so it uses almost no GPU while idle, and a message is shown if WebGL isn't available.
 
 ## Run locally
 

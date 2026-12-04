@@ -1,6 +1,7 @@
 name: Deploy to GitHub Pages
 
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
@@ -15,8 +16,20 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  check:
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Static checks
+        run: ./scripts/check.sh
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -27,7 +40,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp -r index.html 404.html favicon.svg .nojekyll assets _site/
+          cp -r index.html 404.html favicon.svg .nojekyll assets _site/   # assets/ includes vendor/ and fonts/
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
